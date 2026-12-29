@@ -17,6 +17,7 @@ ul{list-style:none;margin:0;padding:0}
 cite{font-style:italic}
 strong{font-weight:500}
 .skip{position:absolute;left:-99rem}.skip:focus{left:1rem;top:.5rem}
+/* On a phone the menu drops its first item (Home): the four others then fit on one line at full size, and the name above is the link home. */
 /* The menu is centred on the name, not set on its baseline: the name is larger and would look too high. */
 header{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.75rem;padding:2rem 0 1.25rem;border-bottom:1px solid var(--line);margin-bottom:2.25rem;font-size:1.3125rem;line-height:1.6875rem}
 header a{color:var(--ink);text-decoration:none}header a:hover{text-decoration:underline}
@@ -51,5 +52,7 @@ body.teaching{--when:5.5rem}.when{white-space:nowrap;line-height:1.625rem}
 .entries p.citation{line-height:1.6875rem;text-wrap:pretty}
 /* Links in citations are shown by colour alone; the underline appears when pointing at one. */
 .citation a{text-decoration:none}.citation a:hover,.citation a:focus-visible{text-decoration:underline}
-@media(max-width:44rem){header{padding-top:1.5rem;margin-bottom:1.75rem;font-size:1.1875rem}nav{order:1;flex-basis:100%}.intro{grid-template-columns:1fr;grid-template-areas:"side" "bio" "links"}.photo{width:14rem;margin:0 auto 2rem}.profiles{margin-top:2rem;flex-direction:column}.entries li{grid-template-columns:1fr}.book h2{margin-bottom:.875rem}}
+@media(max-width:44rem){header{padding-top:1.5rem;margin-bottom:1.75rem;font-size:1.1875rem}nav{order:1;flex-basis:100%}nav li:first-child{display:none}nav ul{justify-content:space-between;gap:.25rem .75rem;max-width:24rem}.intro{grid-template-columns:1fr;grid-template-areas:"side" "bio" "links"}.photo{width:100%;max-width:24rem;margin:.5rem auto 2.75rem}.profiles{margin-top:2rem;flex-direction:column}.entries li{grid-template-columns:1fr}.book h2{margin-bottom:.875rem}}
 @media print{header{display:none}}
+/* Very narrow phones: the menu takes two lines, so it is set flush left. */
+@media(max-width:21.5rem){nav ul{justify-content:flex-start;gap:.25rem 1.25rem}}
